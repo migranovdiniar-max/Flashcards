@@ -1,0 +1,37 @@
+/* src/components/AddWordForm/AddWordForm.css */
+.add-word-form {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap; /* Чтобы на телефоне поля прыгали друг под друга */
+}
+
+.add-word-form input {
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.add-word-form input:focus {
+  border-color: #3498db;
+}
+
+.add-word-form button {
+  padding: 12px 25px;
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.add-word-form button:hover {
+  background-color: #27ae60;
+}

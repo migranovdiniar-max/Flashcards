@@ -1,10 +1,27 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import WordCard from './components/WordCard/WordCard';
+import AddWordForm from './components/AddWordForm/AddWordForm';
 import './App.css';
 import { ThemeContext } from './ThemeContext';
 
 function App() {
     const {theme, toggleTheme} = useContext(ThemeContext);
+
+    const [wordsList, setWordsList] = useState([
+        {id: 1, word: 'Hello', translation: 'привет'},
+        {id: 2, word: 'World', translation: 'мир'},
+        {id: 3, word: 'Key', translation: 'ключ'},
+    ]);
+
+    const handleAddWord = ({ word, translation }) => {
+        const newWordObject = {
+            id: Date.now(),
+            word,
+            translation
+        };
+
+        setWordsList(prev => [newWordObject, ...prev]);
+    };
 
     return (
         <div className={`app-container ${theme}`}>
@@ -16,28 +33,17 @@ function App() {
                 Flashcards
             </h1>
 
+            <AddWordForm onAddWord={handleAddWord} />
+
             <div className='cardsGrid'>
-                <WordCard word="Developer" translation="Разработчик" />
-                <WordCard word="Challenge" translation="Вызов / Испытание" />
-                <WordCard word="Phone" translation="Телефон" />
-                <WordCard word="Room" translation="Комната" />
-                <WordCard word="Life" translation="Жизнь" />
-                <WordCard word="Mouse" translation="Мышь" />
-                <WordCard word="Timber" translation="Бревно" />
-                <WordCard word="Carpet" translation="Ковер" />
-                <WordCard word="Ran" translation="Бежал" />
-                <WordCard word="Run" translation="Бегать" />
-                <WordCard word="Truncate" translation="Сокращать" />
-                <WordCard word="Legislature" translation="Парламент" />
-                <WordCard word="Comprehend" translation="Понимать" />
-                <WordCard word="Ensure" translation="Гарантировать" />
-                <WordCard word="Entitle" translation="Позволять" />
-                <WordCard word="Eagle" translation="Орел" />
-                <WordCard word="Emphasize" translation="Выделить" />
-                <WordCard word="Elaborate" translation="Расширять" />
+                {wordsList.map(item => {
+                    return (
+                        <WordCard key={item.id} word={item.word} translation={item.translation} />
+                    )
+                })}
             </div>
         </div>
     );
-}
+};
 
 export default App;
