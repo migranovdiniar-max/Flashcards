@@ -1,12 +1,13 @@
 import React, {createContext, useState} from "react";
+import {useLocalStorage} from "./hooks/useLocalStorage";
 
 export const ThemeContext = createContext();
 
 export const ThemeProvider = ({children}) => {
-    const [theme, setTheme] = useState('light');
+    const [theme, setTheme] = useLocalStorage('app-theme', 'light');
 
     const toggleTheme = () => {
-        setTheme(theme === 'light' ? 'dark' : 'light');
+        setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
     };
 
     return (

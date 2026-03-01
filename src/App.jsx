@@ -1,13 +1,14 @@
 import React, { useContext, useState } from 'react';
 import WordCard from './components/WordCard/WordCard';
 import AddWordForm from './components/AddWordForm/AddWordForm';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import './App.css';
 import { ThemeContext } from './ThemeContext';
 
 function App() {
     const {theme, toggleTheme} = useContext(ThemeContext);
 
-    const [wordsList, setWordsList] = useState([
+    const [wordsList, setWordsList] = useLocalStorage("english-words", [
         {id: 1, word: 'Hello', translation: 'привет'},
         {id: 2, word: 'World', translation: 'мир'},
         {id: 3, word: 'Key', translation: 'ключ'},
